@@ -4,7 +4,8 @@
   "title": "bb84 Wallet",
   "description": "USDC and EURC wallet for AI assistants: balances, payments you confirm, invoices, x402 pay_and_call",
   "websiteUrl": "https://bb84.com",
-  "version": "1.19.0",
+  "repository": { "url": "https://github.com/Hadamard/bb84-mcp", "source": "github" },
+  "version": "1.19.1",
   "remotes": [
     { "type": "streamable-http", "url": "https://bb84.com" }
   ]
