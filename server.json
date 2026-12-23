@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bb84/wallet",
+  "title": "bb84 Wallet",
+  "description": "USDC and EURC wallet for AI assistants: balances, payments you confirm, invoices, x402 pay_and_call",
+  "websiteUrl": "https://bb84.com",
+  "version": "1.19.0",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://bb84.com" }
+  ]
+}
