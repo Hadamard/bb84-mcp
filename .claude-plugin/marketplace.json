@@ -1,0 +1,14 @@
+{
+  "name": "hadamard",
+  "description": "bb84 Wallet for Claude Code: USDC and EURC payments that you confirm with a passkey",
+  "owner": {
+    "name": "Hadamard Corporation"
+  },
+  "plugins": [
+    {
+      "name": "bb84-wallet",
+      "source": "./",
+      "description": "bb84 Wallet: USDC and EURC balances, payments you confirm with a passkey, invoices and x402 pay_and_call"
+    }
+  ]
+}

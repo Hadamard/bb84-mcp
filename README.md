@@ -22,8 +22,8 @@ The server is a hosted service. This repository holds its documentation, client 
 
 ## Connect
 
-**Claude (web, desktop, mobile).** Settings → Connectors → Add custom connector, address `https://bb84.com`, then Connect. Or open this link, which fills in the dialog:
-[Add bb84 to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=bb84&connectorUrl=https%3A%2F%2Fbb84.com)
+**Claude (web, desktop).** Connectors → Add → Add custom connector, address `https://bb84.com`, then Connect. Or open this link, which fills in the dialog:
+[Add bb84 to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=bb84&connectorUrl=https%3A%2F%2Fbb84.com). Once added, the connector is also available in the Claude mobile apps. Guide: [bb84.com/claude-payments](https://bb84.com/claude-payments)
 
 **Claude Code**
 
@@ -31,7 +31,13 @@ The server is a hosted service. This repository holds its documentation, client 
 claude mcp add --transport http bb84 https://bb84.com
 ```
 
-**ChatGPT.** Add `https://bb84.com` as a custom connector (MCP server) in the ChatGPT settings; this needs developer mode on a plan that offers it.
+Or as a plugin, in Claude Code:
+
+```
+/plugin install bb84-wallet --marketplace Hadamard/bb84-mcp
+```
+
+**ChatGPT (web).** Plugins → plus button → "Add custom MCP server", address `https://bb84.com`. According to OpenAI's help center (December 2026) this is available for Business, Enterprise and Edu workspaces. bb84 is not in the ChatGPT plugin directory; you add it yourself. Guide: [bb84.com/chatgpt-payments](https://bb84.com/chatgpt-payments)
 
 **Cursor** — `.cursor/mcp.json` (also in [`examples/cursor-mcp.json`](examples/cursor-mcp.json)):
 

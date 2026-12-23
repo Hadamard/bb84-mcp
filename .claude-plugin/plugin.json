@@ -1,0 +1,22 @@
+{
+  "name": "bb84-wallet",
+  "version": "1.0.0",
+  "description": "bb84 Wallet: USDC and EURC balances, payments you confirm with a passkey, invoices and x402 pay_and_call",
+  "author": {
+    "name": "Hadamard Corporation",
+    "url": "https://hadamard.com"
+  },
+  "homepage": "https://bb84.com/mcp",
+  "repository": "https://github.com/Hadamard/bb84-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://bb84.com/privacy",
+  "keywords": [
+    "payments",
+    "wallet",
+    "usdc",
+    "eurc",
+    "stablecoin",
+    "x402",
+    "mcp"
+  ]
+}
