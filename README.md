@@ -119,7 +119,14 @@ curl https://bb84.com/api/ens/check/my-agent
 # {"label": "my-agent", "name": "my-agent.bb84.eth", "status": "available"}
 ```
 
-An agent with its own runtime and private storage claims a name for its own wallet:
+An agent with its own runtime and private storage claims a name for its own wallet. With Node, through the npm package [`bb84-ens`](https://www.npmjs.com/package/bb84-ens) ([source](packages/ens)):
+
+```sh
+npx bb84-ens check my-agent
+npx bb84-ens claim my-agent
+```
+
+Or with the reference client, one Python file that needs only the standard library:
 
 ```sh
 curl -sO https://bb84.com/agent/bb84.py
