@@ -108,6 +108,31 @@ x402 and MPP carry the payment proof in an HTTP header or in the `_meta` of an M
 
 To accept bb84 payments in your own API or MCP server, see the npm packages [`bb84-x402`](https://www.npmjs.com/package/bb84-x402) and [`bb84-mppx`](https://www.npmjs.com/package/bb84-mppx) ([source](https://github.com/mysteryxteo/bb84-agent-pay)).
 
+## Free ENS name, without the MCP server
+
+Every bb84 address can have a free ENS name `<label>.bb84.eth`: no fee, no gas, no renewal. Through the connector, `resolve_name` answers whether a name is free. Checking and claiming also work without the connector, over plain HTTPS, with no API key.
+
+Any assistant can check a name. It can then give a person the link `https://bb84.com/name/<label>`, which opens the name page with the name filled in; the person confirms with the passkey.
+
+```sh
+curl https://bb84.com/api/ens/check/my-agent
+# {"label": "my-agent", "name": "my-agent.bb84.eth", "status": "available"}
+```
+
+An agent with its own runtime and private storage claims a name for its own wallet:
+
+```sh
+curl -sO https://bb84.com/agent/bb84.py
+python3 bb84.py selftest
+python3 bb84.py new --name my-agent
+```
+
+The wallet file `bb84-wallet.json` is the key to the name and to every balance: keep it readable only by the agent, and never put it into a chat, a prompt or a log. An assistant inside a chat has no private storage and must not do this; it hands over the link instead. Both steps as one script: [`examples/free-ens-name.sh`](examples/free-ens-name.sh).
+
+- Steps and rules for machines: [bb84.com/agent/name.md](https://bb84.com/agent/name.md)
+- The calls as OpenAPI 3.1: [bb84.com/agent/openapi.json](https://bb84.com/agent/openapi.json)
+- Guide: [ENS name for an AI agent](https://hadamard.com/free-ens-name/ai-agents/)
+
 ## For developers
 
 - `POST https://bb84.com`, Streamable HTTP, stateless, JSON responses. The same server answers at `https://bb84.com/mcp` and `https://mcp.bb84.com`.
@@ -119,6 +144,7 @@ To accept bb84 payments in your own API or MCP server, see the npm packages [`bb
 ## Links
 
 - Overview: [bb84.com/mcp](https://bb84.com/mcp) · Payments for AI agents: [bb84.com/ai-agents](https://bb84.com/ai-agents)
+- Free ENS name: [bb84.com/name](https://bb84.com/name) · for AI assistants and agents: [bb84.com/agent/name.md](https://bb84.com/agent/name.md)
 - User guide: [English](https://bb84.com/api/connect/docs/wallet.en.md) · [Deutsch](https://bb84.com/api/connect/docs/wallet.de.md)
 - [Privacy](https://bb84.com/privacy) · [Terms](https://bb84.com/terms)
 - Support: info@hadamard.com, or ask your assistant to open a support ticket
